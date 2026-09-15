@@ -27,9 +27,7 @@ std::vector<RawEdge> load_ethereum_binary(const std::string& filepath) {
 }
 
 int main() {
-    std::cout << "==========================================\n";
     std::cout << " ETHEREUM TRANSACTION GRAPH ANALYZER \n";
-    std::cout << "==========================================\n";
 
     // 1. ĐỌC DỮ LIỆU I/O (ZERO-PARSING)
     std::cout << "1. Đang nạp dữ liệu từ file nhị phân...\n";
@@ -51,7 +49,7 @@ int main() {
     uint32_t max_node_id = 0;
     auto start_scan = std::chrono::high_resolution_clock::now();
     
-    // Dùng đa luồng phần cứng để tìm Node ID lớn nhất
+    // Dùng đa luồng để tìm Node ID lớn nhất
     #pragma omp parallel for reduction(max:max_node_id)
     for (size_t i = 0; i < raw_data.size(); ++i) {
         if (raw_data[i].u > max_node_id) max_node_id = raw_data[i].u;
